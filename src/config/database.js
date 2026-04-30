@@ -1,8 +1,10 @@
 const { Pool } = require('pg');
 
+const connectionString = process.env.POSTGRES_URL || process.env.DATABASE_URL;
+
 const pool = new Pool(
-  process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } }
+  connectionString
+    ? { connectionString, ssl: { rejectUnauthorized: false } }
     : {
         user: process.env.DB_USER,
         host: process.env.DB_HOST,
